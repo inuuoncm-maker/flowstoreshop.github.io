@@ -3,48 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#07111f" />
-  <title>Flow Store Shop — Jual Beli Lagu</title>
+  <meta name="theme-color" content="#10100f" />
+  <meta name="description" content="FLOW STORE SHOP — jasa pembuatan lagu custom, jingle, musik untuk konten, dan produksi audio sesuai ceritamu." />
+  <title>FLOW STORE SHOP — Ceritamu, Jadi Lagu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{--navy:#050914;--navy2:#0a1426;--blue:#258cff;--cyan:#55c7ff;--text:#f7fbff;--muted:#9dafc7;--line:#1a2d47}
-    *{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:linear-gradient(145deg,var(--navy),#071727 70%,#09111f);color:var(--text)}
-    nav{height:72px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(5,9,20,.94);backdrop-filter:blur(12px);z-index:10}
-    .brand{font-size:21px;font-weight:800}.brand span{color:var(--cyan)}.nav-actions{display:flex;gap:10px}.pill{border:1px solid var(--line);background:#0d1b30;color:white;border-radius:999px;padding:10px 14px}
-    button{cursor:pointer}.cart-btn{background:var(--blue);border:0;font-weight:800}
-    .hero{max-width:1180px;margin:auto;padding:72px 24px 48px;display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.95;margin:0 0 22px}.hero h1 span{color:var(--blue)}.hero p{color:var(--muted);font-size:18px;line-height:1.7;max-width:610px}.hero-art{height:370px;border-radius:28px;background:radial-gradient(circle at 65% 35%,#55c7ff 0 4%,transparent 5%),linear-gradient(135deg,#1556b0,#071a38);border:1px solid #2c64a3;box-shadow:0 25px 70px #020817;display:grid;place-items:center;overflow:hidden}.disc{width:230px;height:230px;border-radius:50%;background:repeating-radial-gradient(circle,#111 0 12px,#1c2a3d 13px 14px,#080b12 15px 24px);border:3px solid #7cbae9;display:grid;place-items:center;box-shadow:0 0 35px #218cff}.disc:after{content:"▶";width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--blue);font-size:22px}
-    .shop{max-width:1180px;margin:auto;padding:20px 24px 70px}.toolbar{display:flex;gap:10px;margin:20px 0 28px}.search{flex:1}.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 15px;background:#0b1628;color:white;outline:none}.search input:focus{border-color:var(--blue)}
-    .genres{display:flex;gap:8px;overflow:auto}.genre{white-space:nowrap;border:1px solid var(--line);background:#0b1628;color:var(--muted);border-radius:10px;padding:10px 13px}.genre.active{background:var(--blue);color:white;border-color:var(--blue)}
-    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.card{background:linear-gradient(160deg,#0d1b30,#08101d);border:1px solid var(--line);border-radius:18px;padding:12px;transition:.25s}.card:hover{transform:translateY(-5px);border-color:#2f78c2}.cover{height:190px;border-radius:12px;display:flex;align-items:flex-end;padding:14px;font-weight:800;font-size:18px;overflow:hidden}.cover.c1{background:linear-gradient(135deg,transparent,#07131e),linear-gradient(135deg,#183d78,#43aee9)}.cover.c2{background:linear-gradient(135deg,transparent,#120f25),linear-gradient(135deg,#34269a,#239adb)}.cover.c3{background:linear-gradient(135deg,transparent,#171005),linear-gradient(135deg,#125a88,#56d0ff)}.cover.c4{background:linear-gradient(135deg,transparent,#09101c),linear-gradient(135deg,#0c224e,#1d7ce5)}
-    .card h3{margin:14px 4px 4px;font-size:17px}.artist{margin:0 4px 14px;color:var(--muted);font-size:14px}.card-bottom{display:flex;align-items:center;justify-content:space-between;padding:0 4px 4px}.price{color:var(--cyan);font-weight:800}.add{width:38px;height:38px;border:0;border-radius:10px;background:var(--blue);color:white;font-size:21px}.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px}
-    .drawer{position:fixed;right:-420px;top:0;width:min(400px,92vw);height:100%;background:#08101e;border-left:1px solid var(--line);z-index:20;padding:20px;transition:.3s;box-shadow:-20px 0 60px #02050a}.drawer.open{right:0}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:none;color:white;font-size:24px}.cart-items{height:calc(100% - 180px);overflow:auto}.cart-row{display:flex;gap:10px;border-bottom:1px solid var(--line);padding:12px 0}.cart-row img{width:55px;height:55px;border-radius:8px;background:linear-gradient(135deg,var(--blue),#17294a)}.cart-info{flex:1}.remove{border:0;background:none;color:#ff7d7d}.total-row{display:flex;justify-content:space-between;font-weight:800;margin:14px 0}.checkout{width:100%;height:48px;border:0;border-radius:12px;background:var(--blue);color:white;font-weight:800}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,100px);background:#eaf5ff;color:#08101e;border-radius:10px;padding:12px 18px;font-weight:700;transition:.3s;z-index:30}.toast.show{transform:translate(-50%,0)}
-    @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{height:280px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){nav{padding:0 16px}.brand{font-size:18px}.pill{padding:9px}.hero{padding:42px 16px 25px}.hero-art{height:240px}.disc{width:180px;height:180px}.shop{padding:10px 16px 50px}.toolbar{flex-direction:column}.genres{padding-bottom:4px}.grid{grid-template-columns:1fr}.cover{height:210px}}
+    :root{--bg:#10100f;--panel:#171715;--panel-2:#1d1d1a;--cream:#f3efe6;--muted:#a19f96;--line:#30302b;--lime:#d8ff64;--orange:#ff875c;--radius:22px;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:88px}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}.wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.eyebrow:before{content:'';width:20px;height:1px;background:currentColor}h1,h2,h3,p{margin-top:0}h1,h2,h3{font-family:Manrope,sans-serif;letter-spacing:-.045em}h2{font-size:clamp(34px,5vw,56px);line-height:1.08;margin:14px 0}.muted{color:var(--muted)}
+    .topbar{height:76px;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:10;background:rgba(16,16,15,.9);backdrop-filter:blur(16px)}.nav{height:100%;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:11px;font:800 15px Manrope,sans-serif;letter-spacing:.07em}.logo-mark{width:34px;height:34px;background:var(--lime);color:#141510;border-radius:11px;display:grid;place-items:center;font-size:15px;letter-spacing:-.08em}.logo span:last-child{color:var(--lime)}.nav-links{display:flex;align-items:center;gap:27px;color:#c3c0b7;font-size:13px}.nav-links a:hover{color:var(--lime)}.nav-cta,.button{border:0;border-radius:999px;background:var(--lime);color:#16170f;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 19px;font-size:13px;transition:transform .2s,background .2s}.nav-cta:hover,.button:hover{transform:translateY(-2px);background:#e5ff9b}.menu-toggle{display:none;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;background:transparent;color:var(--cream);font-size:20px}
+    .hero{position:relative;overflow:hidden;padding:88px 0 75px}.hero:after{content:'';position:absolute;z-index:-1;width:540px;height:540px;right:-110px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(216,255,100,.12),rgba(216,255,100,0) 68%)}.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:54px;align-items:center}.hero h1{font-size:clamp(52px,7vw,88px);line-height:.98;max-width:680px;margin:20px 0 23px}.hero h1 em{font-style:normal;color:var(--lime)}.hero-copy{max-width:490px;color:#b1afa6;font-size:16px}.hero-actions{display:flex;gap:12px;align-items:center;margin-top:29px;flex-wrap:wrap}.button.secondary{color:var(--cream);background:transparent;border:1px solid #44443d}.button.secondary:hover{background:#24241f}.micro-proof{display:flex;align-items:center;gap:12px;margin-top:38px;color:var(--muted);font-size:12px}.avatar-stack{display:flex;padding-left:4px}.avatar{width:28px;height:28px;margin-left:-5px;border:2px solid var(--bg);border-radius:50%;display:grid;place-items:center;background:#34352d;color:var(--lime);font-size:10px;font-weight:700}.hero-art{min-height:405px;position:relative;display:grid;place-items:center}.record{width:min(360px,78vw);aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(circle at center,#1e201a 0 2px,#11120f 3px 5px,#24251f 6px 7px);box-shadow:0 30px 90px #0009, inset 0 0 35px #000}.record:before{content:'';position:absolute;inset:30%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ee9970,#bf5338 60%,#54271f);border:8px solid #171713}.record:after{content:'FLOW\A ORIGINAL';white-space:pre;position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff4d8;font:700 11px/1.5 Manrope,sans-serif;letter-spacing:.13em;transform:rotate(-18deg)}.record-hole{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:12px;height:12px;background:var(--bg);border:2px solid #d5c9aa;border-radius:50%}.sticker{position:absolute;right:2%;top:13%;background:var(--lime);color:#191a12;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;text-align:center;font:800 11px/1.25 Manrope,sans-serif;transform:rotate(12deg);box-shadow:0 12px 35px #0008}.sound-label{position:absolute;left:3%;bottom:9%;padding:12px 16px;border:1px solid #37372f;background:#181915eF;border-radius:14px;color:#ddd9cc;font-size:11px}.sound-label strong{display:block;color:var(--lime);font-size:12px}
+    .ticker{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;color:#a6a49b;text-transform:uppercase;letter-spacing:.16em;font-size:10px}.ticker-inner{display:flex;justify-content:space-around;gap:25px;white-space:nowrap}.ticker b{color:var(--lime);font-size:15px;margin-right:8px}
+    section{padding:93px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:35px}.section-head p{max-width:385px;color:var(--muted);font-size:14px;margin-bottom:5px}.services-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.service-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:23px 20px;min-height:243px;transition:.2s}.service-card:hover{transform:translateY(-4px);border-color:#62644d}.service-icon{width:43px;height:43px;border-radius:14px;background:#282b20;color:var(--lime);display:grid;place-items:center;font-size:19px;margin-bottom:31px}.service-card h3{font-size:18px;margin:0 0 9px}.service-card p{color:var(--muted);font-size:12px;line-height:1.7;margin-bottom:0}.service-card .from{display:block;color:var(--lime);font-size:12px;font-weight:700;margin-top:15px}
+    .packages{background:#141412;border-block:1px solid #23231f}.packages-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.package{background:#1a1a17;border:1px solid #34342e;border-radius:var(--radius);padding:27px;position:relative}.package.featured{border-color:var(--lime);background:linear-gradient(145deg,#22251b,#191a16 62%)}.tag{position:absolute;right:18px;top:18px;color:#17180f;background:var(--lime);border-radius:99px;padding:6px 10px;font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em}.package-name{color:#d5d2c8;font-size:13px;font-weight:700}.package h3{font-size:25px;margin:11px 0 8px}.price{font:800 29px Manrope,sans-serif;letter-spacing:-.05em}.price small{font:500 11px 'DM Sans',sans-serif;letter-spacing:0;color:var(--muted)}.package>p{min-height:40px;color:var(--muted);font-size:12px;margin:8px 0 21px}.features{list-style:none;padding:17px 0 0;margin:0 0 24px;border-top:1px solid var(--line)}.features li{font-size:12px;color:#d0cec5;margin:10px 0}.features li:before{content:'✓';color:var(--lime);font-weight:800;margin-right:9px}.package .button{width:100%;padding:12px}.package .button.outline{background:transparent;border:1px solid #44443d;color:var(--cream)}
+    .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px}.step{padding:0 25px 0 0;position:relative}.step:not(:last-child):after{content:'';position:absolute;top:20px;left:53px;right:18px;border-top:1px dashed #515148}.step-num{width:41px;height:41px;display:grid;place-items:center;color:var(--lime);border:1px solid #505344;background:#1a1b16;border-radius:50%;font:700 12px Manrope,sans-serif;position:relative;z-index:1;margin-bottom:22px}.step h3{font-size:16px;margin-bottom:8px}.step p{color:var(--muted);font-size:12px;max-width:205px}
+    .portfolio{background:#141412;border-block:1px solid #23231f}.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.work-card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);overflow:hidden}.work-art{height:205px;padding:20px;display:flex;align-items:end;position:relative;overflow:hidden}.work-art:before,.work-art:after{content:'';position:absolute;border-radius:50%;filter:blur(1px)}.work-art.one{background:linear-gradient(145deg,#b65e44,#522d39 55%,#19191a)}.work-art.one:before{width:210px;height:210px;right:-30px;top:-60px;background:radial-gradient(circle at 35% 35%,#ffc777,#d87953 55%,transparent 56%);opacity:.85}.work-art.two{background:linear-gradient(145deg,#334b6b,#1d2b37 60%,#16191b)}.work-art.two:before{width:190px;height:190px;right:-10px;top:-43px;background:radial-gradient(circle at 35% 35%,#c2daee,#5683a6 56%,transparent 57%);opacity:.7}.work-art.three{background:linear-gradient(145deg,#777044,#44402e 58%,#171815)}.work-art.three:before{width:200px;height:200px;right:-14px;top:-48px;background:radial-gradient(circle at 35% 35%,#ffed9c,#c5a850 56%,transparent 57%);opacity:.8}.work-disc{position:absolute;right:43px;top:17px;width:165px;height:165px;border-radius:50%;background:repeating-radial-gradient(circle,#161714 0 3px,#292a25 4px 6px);box-shadow:0 10px 30px #0008}.work-disc:after{content:'';position:absolute;inset:39%;border-radius:50%;background:#c66b53;border:5px solid #171815}.work-art.two .work-disc:after{background:#6b91ab}.work-art.three .work-disc:after{background:#d4bb63}.work-type{z-index:1;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid #ffffff50;background:#1114;padding:7px 10px;border-radius:99px}.work-info{padding:19px 20px}.work-info h3{font-size:18px;margin:0 0 5px}.work-info p{color:var(--muted);font-size:12px;margin:0}.demo-note{border:1px solid #4b4936;background:#242319;color:#c9c4a4;border-radius:14px;padding:13px 16px;margin-top:17px;font-size:11px}
+    .order{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;align-items:start}.order-intro{position:sticky;top:112px}.order-intro p{color:var(--muted);font-size:14px}.contact-mini{margin-top:27px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}.contact-mini a{color:var(--lime);font-weight:700}.form-card{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:30px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field.full{grid-column:1/-1}.field label{display:block;color:#dbd8cf;font-size:11px;font-weight:700;margin-bottom:7px}.field label span{color:var(--muted);font-weight:400}.field input,.field select,.field textarea{width:100%;border:1px solid #373731;background:#11110f;color:var(--cream);border-radius:11px;padding:12px 13px;outline:none;font-size:12px}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime)}.field input::placeholder,.field textarea::placeholder{color:#77766f}.field textarea{min-height:96px;resize:vertical}.field select{appearance:none}.form-footer{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:20px}.form-footer small{color:var(--muted);font-size:10px;max-width:235px}.form-footer .button{white-space:nowrap}.form-message{display:none;margin-top:13px;color:var(--lime);font-size:12px}.form-message.show{display:block}
+    .testimonials{background:#141412;border-block:1px solid #23231f}.quote-card{border:1px dashed #47473d;background:#1a1a17;border-radius:var(--radius);padding:27px;display:flex;align-items:center;justify-content:space-between;gap:25px}.quote-card p{max-width:650px;color:#cbc8bd;font-size:16px;margin:0}.quote-card .button{flex:none}.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.faq-item{padding:20px 0;border-bottom:1px solid var(--line)}.faq-item h3{font-size:14px;margin:0 0 7px}.faq-item p{font-size:12px;color:var(--muted);margin:0}
+    .cta-band{padding:55px 0}.cta-inner{background:var(--lime);border-radius:28px;padding:39px 45px;color:#17180f;display:flex;justify-content:space-between;gap:25px;align-items:center}.cta-inner h2{font-size:clamp(28px,4vw,43px);max-width:560px;margin:0}.cta-inner p{font-size:12px;margin:8px 0 0;color:#454735}.cta-inner .button{background:#17180f;color:var(--lime);flex:none}.footer{border-top:1px solid var(--line);padding:34px 0 23px}.footer-top{display:flex;justify-content:space-between;gap:25px;align-items:center;padding-bottom:24px}.footer p{font-size:11px;color:var(--muted);margin:9px 0 0}.socials{display:flex;gap:10px}.socials a{border:1px solid var(--line);border-radius:99px;padding:9px 13px;color:#c9c6bc;font-size:11px}.socials a:hover{border-color:var(--lime);color:var(--lime)}.footer-bottom{padding-top:17px;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:#77766f;font-size:10px}
+    @media(max-width:900px){.hero-grid{gap:20px}.hero-art{min-height:330px}.services-grid{grid-template-columns:repeat(2,1fr)}.order{grid-template-columns:1fr;gap:25px}.order-intro{position:static}.process-grid{grid-template-columns:repeat(2,1fr);row-gap:25px}.step:nth-child(2):after{display:none}}
+    @media(max-width:650px){.wrap{width:min(var(--max),calc(100% - 34px))}.topbar{height:66px}.nav-links{display:none;position:absolute;top:65px;left:0;right:0;padding:16px 20px 22px;background:#151513;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.nav-links.open{display:flex}.nav-links a{padding:11px 0}.nav-links .nav-cta{margin-top:8px;text-align:center}.menu-toggle{display:block}.nav>.nav-cta{display:none}.hero{padding:65px 0 45px}.hero-grid{grid-template-columns:1fr;gap:8px}.hero h1{font-size:clamp(50px,14vw,72px)}.hero-copy{font-size:14px}.hero-art{min-height:300px}.record{width:260px}.sticker{right:7%;top:8%;width:78px;height:78px;font-size:9px}.sound-label{left:2%;bottom:5%}.ticker-inner{justify-content:flex-start;width:max-content;animation:scroll 22s linear infinite}@keyframes scroll{to{transform:translateX(-35%)}}section{padding:69px 0}.section-head{display:block;margin-bottom:25px}.section-head p{font-size:13px}.services-grid{gap:10px}.service-card{padding:17px 15px;min-height:226px}.service-icon{margin-bottom:20px}.packages-grid,.portfolio-grid{grid-template-columns:1fr}.package{padding:24px}.package>p{min-height:0}.process-grid{gap:22px 10px}.step{padding-right:7px}.step:not(:last-child):after{left:46px;right:2px}.step:nth-child(2):after{display:none}.step p{font-size:11px}.work-art{height:185px}.form-card{padding:20px 16px}.form-grid{grid-template-columns:1fr;gap:13px}.field.full{grid-column:auto}.form-footer{align-items:flex-start;flex-direction:column}.form-footer small{max-width:none}.form-footer .button{width:100%}.quote-card{align-items:flex-start;flex-direction:column;padding:22px}.quote-card p{font-size:14px}.faq-grid{grid-template-columns:1fr}.cta-inner{padding:28px 23px;align-items:flex-start;flex-direction:column}.cta-inner .button{width:100%}.footer-top{align-items:flex-start;flex-direction:column}.footer-bottom{gap:12px;flex-direction:column}.logo{font-size:13px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <nav><div class="brand">FLOW <span>STORE</span> SHOP</div><div class="nav-actions"><button class="pill cart-btn" id="cartButton">Keranjang (<span id="cartCount">0</span>)</button></div></nav>
-  <header class="hero"><div><h1>Temukan Lagu <span>Favoritmu</span></h1><p>Belanja lagu digital berkualitas tinggi dengan lisensi aman. Pilih lagu, bayar, lalu unduh langsung ke perangkatmu.</p></div><div class="hero-art"><div class="disc"></div></div></header>
-  <main class="shop"><h2>Katalog Lagu</h2><div class="toolbar"><div class="search"><input id="search" type="search" placeholder="Cari judul atau artis..." /></div><div class="genres" id="genres"><button class="genre active" data-genre="Semua">Semua</button><button class="genre" data-genre="Pop">Pop</button><button class="genre" data-genre="EDM">EDM</button><button class="genre" data-genre="Hip-Hop">Hip-Hop</button><button class="genre" data-genre="Lo-Fi">Lo-Fi</button></div></div><div class="grid" id="catalog"></div></main>
-  <aside class="drawer" id="drawer"><div class="drawer-head"><h2>Keranjang</h2><button class="close" id="closeCart">×</button></div><div class="cart-items" id="cartItems"></div><div class="total-row"><span>Total</span><span id="total">Rp0</span></div><button class="checkout" id="checkout">Checkout</button></aside><div class="toast" id="toast"></div>
-<script>
-const songs=[
- {id:1,title:'Blue Horizon',artist:'Neon Valley',genre:'Pop',price:15000,cover:'c1'},
- {id:2,title:'Midnight Pulse',artist:'DJ Arka',genre:'EDM',price:18000,cover:'c2'},
- {id:3,title:'Skyline',artist:'Luma & Co.',genre:'Lo-Fi',price:12000,cover:'c3'},
- {id:4,title:'Flow Nation',artist:'Raka Miles',genre:'Hip-Hop',price:20000,cover:'c4'},
- {id:5,title:'Ocean Light',artist:'Mira Nova',genre:'Pop',price:16000,cover:'c1'},
- {id:6,title:'Electric Rain',artist:'Voltage',genre:'EDM',price:19000,cover:'c2'},
- {id:7,title:'Sunday Quiet',artist:'Nara',genre:'Lo-Fi',price:11000,cover:'c3'},
- {id:8,title:'Dark Blue',artist:'Satria Beats',genre:'Hip-Hop',price:22000,cover:'c4'}
-];
-let activeGenre='Semua',cart=[];
-const rupiah=n=>'Rp'+n.toLocaleString('id-ID');
-const catalog=document.getElementById('catalog');
-function render(){const q=document.getElementById('search').value.toLowerCase();const shown=songs.filter(s=>(activeGenre==='Semua'||s.genre===activeGenre)&&(s.title.toLowerCase().includes(q)||s.artist.toLowerCase().includes(q)));catalog.innerHTML=shown.length?shown.map(s=>`<article class="card"><div class="cover ${s.cover}"><span>${s.title}</span></div><h3>${s.title}</h3><p class="artist">${s.artist} • ${s.genre}</p><div class="card-bottom"><span class="price">${rupiah(s.price)}</span><button class="add" onclick="add(${s.id})" aria-label="Tambah ${s.title}">+</button></div></article>`).join(''):'<div class="empty">Lagu tidak ditemukan.</div>'}
-function add(id){const song=songs.find(s=>s.id===id);if(!cart.some(s=>s.id===id))cart.push(song);renderCart();showToast(`${song.title} masuk keranjang`)}
-function renderCart(){document.getElementById('cartCount').textContent=cart.length;document.getElementById('cartItems').innerHTML=cart.length?cart.map(s=>`<div class="cart-row"><div class="cart-info"><strong>${s.title}</strong><br><span class="price">${rupiah(s.price)}</span></div><button class="remove" onclick="removeItem(${s.id})">Hapus</button></div>`).join(''):'<p style="color:#9dafc7">Keranjang masih kosong.</p>';document.getElementById('total').textContent=rupiah(cart.reduce((sum,s)=>sum+s.price,0))}
-function removeItem(id){cart=cart.filter(s=>s.id!==id);renderCart()}function showToast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-document.getElementById('search').addEventListener('input',render);document.getElementById('genres').addEventListener('click',e=>{if(e.target.matches('.genre')){document.querySelectorAll('.genre').forEach(x=>x.classList.remove('active'));e.target.classList.add('active');activeGenre=e.target.dataset.genre;render()}});
-document.getElementById('cartButton').onclick=()=>document.getElementById('drawer').classList.add('open');document.getElementById('closeCart').onclick=()=>document.getElementById('drawer').classList.remove('open');document.getElementById('checkout').onclick=()=>{if(!cart.length)return showToast('Keranjang masih kosong');showToast('Checkout demo berhasil');cart=[];renderCart();};render();renderCart();
-</script>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="logo" href="#beranda" aria-label="FLOW STORE SHOP, beranda"><span class="logo-mark">F.</span><span>FLOW <span>STORE</span> SHOP</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Navigasi utama">
+        <a href="#layanan">Layanan</a><a href="#paket">Paket</a><a href="#proses">Cara kerja</a><a href="#portofolio">Portofolio</a><a href="#pesan">Pemesanan</a>
+        <a class="nav-cta" href="#pesan">Mulai pesan <span aria-hidden="true">↗</span></a>
+      </nav>
+      <a class="nav-cta" href="#pesan">Konsultasi gratis <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" aria-expanded="false">☰</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" id="beranda">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Studio musik custom · Indonesia</span>
+          <h1>Ceritamu,<br />jadi <em>lagu.</em></h1>
+          <p class="hero-copy">Lagu punya cara sendiri untuk membuat momen terasa abadi. Ceritakan idemu—kami bantu wujudkan jadi musik yang terasa personal.</p>
+          <div class="hero-actions"><a class="button" href="#pesan">Ceritakan idemu <span aria-hidden="true">↗</span></a><a class="button secondary" href="#paket">Lihat paket <span aria-hidden="true">↓</span></a></div>
+          <div class="micro-proof"><div class="avatar-stack" aria-hidden="true"><span class="avatar">♪</span><span class="avatar">♫</span><span class="avatar">F</span></div><span>Untuk hadiah, brand, konten, dan momen spesial</span></div>
+        </div>
+        <div class="hero-art" aria-label="Ilustrasi piringan hitam FLOW STORE SHOP"><div class="record"><span class="record-hole"></span></div><div class="sticker">YOUR<br />STORY,<br />YOUR SOUND</div><div class="sound-label"><strong>BUAT SESUATU YANG BERARTI</strong>Original music, made for you.</div></div>
+      </div>
+    </section>
+    <div class="ticker" aria-label="Layanan musik"><div class="wrap ticker-inner"><span><b>✳</b> Lagu custom</span><span><b>✳</b> Jingle brand</span><span><b>✳</b> Musik konten</span><span><b>✳</b> Aransemen</span><span><b>✳</b> Produksi audio</span></div></div>
+    <section id="layanan">
+      <div class="wrap"><div class="section-head"><div><span class="eyebrow">Yang bisa kami buat</span><h2>Musik untuk setiap<br />cerita.</h2></div><p>Dari ide sederhana sampai produksi yang matang, pilih layanan yang paling pas dengan kebutuhanmu.</p></div>
+        <div class="services-grid">
+          <article class="service-card"><div class="service-icon">♫</div><h3>Lagu custom</h3><p>Lagu original dengan lirik dan nuansa yang terinspirasi dari cerita pilihanmu.</p><span class="from">Mulai dari paket Starter</span></article>
+          <article class="service-card"><div class="service-icon">✳</div><h3>Jingle & musik brand</h3><p>Identitas audio singkat untuk bisnis, produk, acara, atau kampanye.</p><span class="from">Brief sesuai kebutuhan</span></article>
+          <article class="service-card"><div class="service-icon">◉</div><h3>Musik untuk konten</h3><p>Intro, outro, dan musik latar untuk video, podcast, atau media sosial.</p><span class="from">Pilih durasi & penggunaan</span></article>
+          <article class="service-card"><div class="service-icon">⌁</div><h3>Aransemen & produksi</h3><p>Bawa demo atau melodi mentahmu, lalu kembangkan bersama sampai siap didengar.</p><span class="from">Ceritakan proyekmu</span></article>
+        </div>
+      </div>
+    </section>
+    <section class="packages" id="paket">
+      <div class="wrap"><div class="section-head"><div><span class="eyebrow">Pilihan paket</span><h2>Mulai dari idemu.</h2></div><p>Harga dan cakupan akhir disesuaikan dengan brief. Konsultasi dulu sebelum memutuskan—nggak harus langsung pesan.</p></div>
+        <div class="packages-grid">
+          <article class="package"><span class="package-name">01 · STARTER</span><h3>Demo Cerita</h3><div class="price">Custom <small>/ sesuai brief</small></div><p>Untuk mewujudkan satu ide awal menjadi demo lagu personal.</p><ul class="features"><li>Diskusi konsep dan referensi</li><li>Draft lirik atau arah melodi</li><li>Demo sederhana untuk review</li><li>1 kali revisi konsep</li></ul><a class="button outline" href="#pesan" data-package="Starter — Demo Cerita">Pilih Starter <span>↗</span></a></article>
+          <article class="package featured"><span class="tag">Paling fleksibel</span><span class="package-name">02 · SIGNATURE</span><h3>Lagu Personal</h3><div class="price">Custom <small>/ sesuai brief</small></div><p>Produksi lagu custom dengan ruang untuk membentuk detail bersama.</p><ul class="features"><li>Diskusi konsep dan referensi</li><li>Lirik original sesuai cerita</li><li>Produksi lagu dan vokal demo</li><li>2 kali revisi sesuai kesepakatan</li></ul><a class="button" href="#pesan" data-package="Signature — Lagu Personal">Pilih Signature <span>↗</span></a></article>
+          <article class="package"><span class="package-name">03 · CREATOR</span><h3>Audio untuk Brand</h3><div class="price">Custom <small>/ sesuai brief</small></div><p>Jingle, intro, atau audio identitas untuk kebutuhan kreator dan bisnis.</p><ul class="features"><li>Diskusi karakter dan audiens</li><li>Konsep audio sesuai durasi</li><li>Opsi penggunaan dibahas di awal</li><li>Revisi sesuai kesepakatan</li></ul><a class="button outline" href="#pesan" data-package="Creator — Audio untuk Brand">Pilih Creator <span>↗</span></a></article>
+        </div>
+      </div>
+    </section>
+    <section id="proses">
+      <div class="wrap"><span class="eyebrow">Dari brief ke beat</span><h2>Gampang, bareng-bareng.</h2><p class="muted" style="max-width:490px;font-size:14px">Kamu tetap terlibat di tiap tahap penting. Tidak perlu jago musik—cukup ceritakan apa yang ingin kamu dengar.</p>
+        <div class="process-grid"><article class="step"><div class="step-num">01</div><h3>Ceritakan idemu</h3><p>Isi form singkat: tujuan, cerita, gaya musik, dan referensi kalau ada.</p></article><article class="step"><div class="step-num">02</div><h3>Diskusi & penawaran</h3><p>Kami bahas kebutuhan, cakupan, jadwal, revisi, dan harga sebelum mulai.</p></article><article class="step"><div class="step-num">03</div><h3>Dengar draft</h3><p>Setelah kesepakatan, kami kerjakan draft dan kirim untuk kamu review.</p></article><article class="step"><div class="step-num">04</div><h3>Finalisasi</h3><p>Revisi sesuai kesepakatan, lalu terima file final dan detail penggunaannya.</p></article></div>
+      </div>
+    </section>
+    <section class="portfolio" id="portofolio">
+      <div class="wrap"><div class="section-head"><div><span class="eyebrow">Ruang inspirasi</span><h2>Mulai dari sebuah rasa.</h2></div><p>Belum tahu arahnya? Berikut moodboard konsep untuk membayangkan warna musik yang bisa kita eksplorasi.</p></div>
+        <div class="portfolio-grid">
+          <article class="work-card"><div class="work-art one"><div class="work-disc"></div><span class="work-type">Demo konsep · Pop akustik</span></div><div class="work-info"><h3>Surat untuk Esok</h3><p>Hangat, intim, dan personal — inspirasi hadiah untuk seseorang.</p></div></article>
+          <article class="work-card"><div class="work-art two"><div class="work-disc"></div><span class="work-type">Demo konsep · Lo-fi</span></div><div class="work-info"><h3>Ruang Tenang</h3><p>Ritme santai untuk menemani konten, podcast, atau waktu fokus.</p></div></article>
+          <article class="work-card"><div class="work-art three"><div class="work-disc"></div><span class="work-type">Demo konsep · Jingle</span></div><div class="work-info"><h3>Suara yang Nempel</h3><p>Identitas audio ringkas dengan karakter cerah dan mudah diingat.</p></div></article>
+        </div>
+        <div class="demo-note">Catatan: kartu di atas adalah moodboard konsep, bukan contoh karya atau proyek klien. Portofolio audio asli dapat ditambahkan di sini saat tersedia.</div>
+      </div>
+    </section>
+    <section id="pesan">
+      <div class="wrap order">
+        <div class="order-intro"><span class="eyebrow">Mulai pemesanan</span><h2>Kasih tahu kami<br />yang kamu bayangkan.</h2><p>Isi detail yang sudah kamu tahu. Form ini akan menyiapkan pesan di WhatsApp supaya kamu bisa meninjau dan mengirimkannya langsung.</p><div class="contact-mini">Mau ngobrol dulu? <a class="whatsapp-link" href="https://wa.me/?text=Halo%20FLOW%20STORE%20SHOP%2C%20saya%20ingin%20konsultasi%20tentang%20jasa%20musik." target="_blank" rel="noopener">Chat WhatsApp ↗</a><br /><span style="display:block;margin-top:6px">Nomor tujuan WhatsApp dapat diatur di pengaturan website.</span></div></div>
+        <form class="form-card" id="orderForm">
+          <div class="form-grid">
+            <div class="field"><label for="name">Nama kamu</label><input id="name" name="name" autocomplete="name" placeholder="Nama panggilan" required /></div>
+            <div class="field"><label for="phone">Nomor WhatsApp <span>(opsional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="08xx xxxx xxxx" /></div>
+            <div class="field"><label for="service">Layanan yang dicari</label><select id="service" name="service" required><option value="">Pilih layanan</option><option>Lagu custom</option><option>Jingle & musik brand</option><option>Musik untuk konten</option><option>Aransemen & produksi</option><option>Belum yakin, mau konsultasi</option></select></div>
+            <div class="field"><label for="package">Paket pilihan <span>(opsional)</span></label><select id="package" name="package"><option value="Belum tahu / konsultasi dulu">Belum tahu / konsultasi dulu</option><option>Starter — Demo Cerita</option><option>Signature — Lagu Personal</option><option>Creator — Audio untuk Brand</option></select></div>
+            <div class="field"><label for="mood">Gaya / suasana musik <span>(opsional)</span></label><input id="mood" name="mood" placeholder="Contoh: pop akustik, hangat, ceria" /></div>
+            <div class="field"><label for="deadline">Target waktu <span>(opsional)</span></label><input id="deadline" name="deadline" placeholder="Contoh: akhir bulan, fleksibel" /></div>
+            <div class="field full"><label for="story">Ceritakan ide atau kebutuhanmu</label><textarea id="story" name="story" placeholder="Lagu ini untuk siapa? Akan dipakai untuk apa? Cerita atau pesan apa yang ingin disampaikan?" required></textarea></div>
+          </div>
+          <div class="form-footer"><small>Pesan dibuka di WhatsApp untuk kamu periksa dan kirim. Belum ada pembayaran di tahap ini.</small><button class="button" type="submit">Siapkan pesan <span aria-hidden="true">↗</span></button></div><div class="form-message" id="formMessage" role="status">Pesan WhatsApp siap. Silakan kirim dari aplikasi WhatsApp.</div>
+        </form>
+      </div>
+    </section>
+    <section class="testimonials" id="testimoni">
+      <div class="wrap"><div class="section-head"><div><span class="eyebrow">Cerita pelanggan</span><h2>Suara mereka, segera.</h2></div><p>Kami tidak menampilkan testimoni rekaan. Bagian ini akan diisi dengan ulasan pelanggan asli setelah proyek selesai dan mendapat izin publikasi.</p></div>
+        <div class="quote-card"><p>“Punya pengalaman pesan lagu atau jingle bersama kami? Ulasan jujur kamu membantu orang lain menemukan layanan yang tepat.”</p><a class="button" href="#pesan">Jadi pelanggan pertama <span>↗</span></a></div>
+      </div>
+    </section>
+    <section id="faq">
+      <div class="wrap"><div class="section-head"><div><span class="eyebrow">Sebelum mulai</span><h2>Pertanyaan umum.</h2></div><p>Hal-hal yang sering ditanyakan sebelum memesan musik custom.</p></div>
+        <div class="faq-grid"><article class="faq-item"><h3>Berapa lama pengerjaannya?</h3><p>Waktu pengerjaan bergantung pada jenis proyek dan antrean. Target waktu dibahas dan disepakati sebelum produksi dimulai.</p></article><article class="faq-item"><h3>Boleh minta revisi?</h3><p>Bisa. Jumlah dan cakupan revisi mengikuti paket atau kesepakatan tertulis sebelum proyek berjalan.</p></article><article class="faq-item"><h3>Bagaimana dengan hak penggunaan?</h3><p>Penggunaan, kredit, dan kebutuhan lisensi dibicarakan di awal agar sesuai tujuan personal, konten, atau komersialmu.</p></article><article class="faq-item"><h3>Apakah harus punya lirik atau melodi?</h3><p>Tidak. Ide, cerita, suasana, atau referensi saja sudah cukup untuk memulai diskusi.</p></article></div>
+      </div>
+    </section>
+    <section class="cta-band"><div class="wrap cta-inner"><div><h2>Punya cerita yang layak jadi lagu?</h2><p>Mulai dari obrolan singkat. Kita cari bunyinya bersama.</p></div><a class="button" href="#pesan">Mulai konsultasi <span>↗</span></a></div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-top"><div><a class="logo" href="#beranda"><span class="logo-mark">F.</span><span>FLOW <span>STORE</span> SHOP</span></a><p>Ceritamu, jadi lagu.</p></div><div class="socials"><a class="whatsapp-link" href="https://wa.me/?text=Halo%20FLOW%20STORE%20SHOP!" target="_blank" rel="noopener">WhatsApp ↗</a><a href="#portofolio">Portofolio ↗</a><a href="#pesan">Instagram ↗</a></div></div><div class="footer-bottom"><span>© <span id="year"></span> FLOW STORE SHOP. Dibuat dengan rasa.</span><span>Musik original, dimulai dari ceritamu.</span></div></div></footer>
+  <script>
+    // Opsional: atur nomor tujuan bisnis, contoh format internasional tanpa tanda + atau spasi: 6281234567890.
+    // Jika dibiarkan kosong, WhatsApp akan meminta pelanggan memilih/membuka percakapan sendiri.
+    const WHATSAPP_NUMBER = '';
+    const waUrl = (message) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    document.querySelectorAll('.whatsapp-link').forEach((link) => {
+      const message = link.href.includes('konsultasi')
+        ? 'Halo FLOW STORE SHOP, saya ingin konsultasi tentang jasa musik.'
+        : 'Halo FLOW STORE SHOP! Saya ingin mengetahui layanan jasa musik.';
+      link.href = waUrl(message);
+    });
+    const form = document.getElementById('orderForm');
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const message = [
+        'Halo FLOW STORE SHOP! Saya ingin konsultasi/pesan jasa musik.',
+        '',
+        `Nama: ${data.get('name')}`,
+        `Nomor WhatsApp: ${data.get('phone') || 'Belum diisi'}`,
+        `Layanan: ${data.get('service')}`,
+        `Paket: ${data.get('package')}`,
+        `Gaya/suasana: ${data.get('mood') || 'Belum ditentukan'}`,
+        `Target waktu: ${data.get('deadline') || 'Fleksibel / dibahas'}`,
+        '',
+        `Cerita/brief: ${data.get('story')}`
+      ].join('\n');
+      window.open(waUrl(message), '_blank', 'noopener,noreferrer');
+      document.getElementById('formMessage').classList.add('show');
+    });
+    document.querySelectorAll('[data-package]').forEach((button) => {
+      button.addEventListener('click', () => {
+        document.getElementById('package').value = button.dataset.package;
+      });
+    });
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Tutup navigasi' : 'Buka navigasi');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Buka navigasi');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
